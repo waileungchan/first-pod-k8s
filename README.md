@@ -26,16 +26,16 @@ spec:
     - name: nginx-container
       image: nginx
 ```
+```bash
 controlplane ~ ➜  kubectl create -f web-pod.yaml
 pod/web-pod created
-
+```
+```bash
 controlplane ~ ➜  kubectl get pods
 NAME      READY   STATUS    RESTARTS   AGE
 web-pod   1/1     Running   0          6s
-
-controlplane ~ ➜  kubectl describe web-pod
-error: the server doesn't have a resource type "web-pod"
-
+```
+```bash
 controlplane ~ ✖ kubectl describe pod web-pod
 Name:             web-pod
 Namespace:        default
@@ -90,20 +90,21 @@ Events:
   Normal  Pulled     26s   kubelet            spec.containers{nginx-container}: Successfully pulled image "nginx" in 3.876s (3.877s including waiting). Image size: 63922276 bytes.
   Normal  Created    26s   kubelet            spec.containers{nginx-container}: Container created
   Normal  Started    25s   kubelet            spec.containers{nginx-container}: Container started
-
+```
 Create a YAML file at /root/redis-pod.yaml with the following specifications:
 
-    Pod Name: redis-pod
-    Container Name: redis-container
-    Image: redis
-    Labels:
-        app: cache
-        env: dev
+Pod Name: redis-pod
+Container Name: redis-container
+Image: redis
+Labels:
+    app: cache
+    env: dev
 
 Once the YAML file is created, proceed to apply it in order to create the Pod.
-
+```bash
 controlplane ~ ➜  vim redis-pod.yaml
-
+```
+```bash
 controlplane ~ ➜  cat redis-pod.yaml
 apiVersion: v1
 kind: Pod
@@ -116,10 +117,11 @@ spec:
   containers:
     - name: redis-container
       image: redis
-
+```
+```bash
 controlplane ~ ➜  kubectl create -f redis-pod.yaml
 pod/redis-pod created
-
+```
 controlplane ~ ➜  kubectl get pods
 NAME        READY   STATUS    RESTARTS   AGE
 redis-pod   1/1     Running   0          6s
