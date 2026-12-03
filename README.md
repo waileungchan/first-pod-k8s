@@ -122,11 +122,13 @@ spec:
 controlplane ~ ➜  kubectl create -f redis-pod.yaml
 pod/redis-pod created
 ```
+```bash
 controlplane ~ ➜  kubectl get pods
 NAME        READY   STATUS    RESTARTS   AGE
 redis-pod   1/1     Running   0          6s
 web-pod     1/1     Running   0          5m49s
-
+```
+```bash
 controlplane ~ ➜  kubectl describe pod redis-pod
 Name:             redis-pod
 Namespace:        default
@@ -181,13 +183,13 @@ Events:
   Normal  Pulled     18s   kubelet            spec.containers{redis-container}: Successfully pulled image "redis" in 1.711s (1.711s including waiting). Image size: 58894953 bytes.
   Normal  Created    17s   kubelet            spec.containers{redis-container}: Container created
   Normal  Started    17s   kubelet            spec.containers{redis-container}: Container started
-
+```
 How many pods exist in the default namespace?
 
 Count every pod in the default namespace, including the ones you created in the previous tasks.
 
 5 pods
-
+```bash
 controlplane ~ ➜  kubectl get pods
 NAME            READY   STATUS    RESTARTS   AGE
 newpods-59wx4   1/1     Running   0          14s
@@ -195,14 +197,15 @@ newpods-6kcxx   1/1     Running   0          14s
 newpods-hx6qg   1/1     Running   0          14s
 redis-pod       1/1     Running   0          84s
 web-pod         1/1     Running   0          7m7s
-
+```
 You have been provided with the following YAML file located at /root/broken-pod.yaml. This file is intended to create a Pod named static-web using the httpd image. However, the file contains multiple issues. Fix the issues and deploy the pod.
 
 The file contains multiple issues, so your task is to identify and resolve these issues and then deploy the Pod successfully. Keep the Pod name and the labels the file intends (app: static, env: prod); the Pod must reach the Running state.
-
+```bash
 controlplane ~ ➜  ls
 broken-pod.yaml  redis-pod.yaml   web-pod.yaml
-
+```
+```bash
 controlplane ~ ➜  cat broken-pod.yaml
 apiVersion: apps/v1
 kind: pod
@@ -215,9 +218,11 @@ spec:
   container:
     - name: httpd-container
       image httpd
-
+```
+```bash
 controlplane ~ ➜  vim broken-pod.yaml
-
+```
+```bash
 controlplane ~ ➜  cat broken-pod.yaml
 apiVersion: v1
 kind: Pod
@@ -230,10 +235,12 @@ spec:
   containers:
     - name: httpd-container
       image: httpd
-
+```
+```bash
 controlplane ~ ➜  kubectl create -f broken-pod.yaml
 pod/static-web created
-
+```
+```bash
 controlplane ~ ➜  kubectl get pods
 NAME            READY   STATUS    RESTARTS   AGE
 newpods-59wx4   1/1     Running   0          4m56s
@@ -242,7 +249,8 @@ newpods-hx6qg   1/1     Running   0          4m56s
 redis-pod       1/1     Running   0          6m6s
 static-web      1/1     Running   0          70s
 web-pod         1/1     Running   0          11m
-
+```
+```bash
 controlplane ~ ➜  kubectl describe pod static-web
 Name:             static-web
 Namespace:        default
@@ -297,13 +305,13 @@ Events:
   Normal  Pulled     107s  kubelet            spec.containers{httpd-container}: Successfully pulled image "httpd" in 1.199s (1.199s including waiting). Image size: 45328379 bytes.
   Normal  Created    107s  kubelet            spec.containers{httpd-container}: Container created
   Normal  Started    107s  kubelet            spec.containers{httpd-container}: Container started
-
+```
 A Pod named node-api has been deployed. The container within this Pod contains an environment variable named APP_COLOR.
 
 Identify the value of the APP_COLOR environment variable configured inside the container.
 
 APP_COLOR: green
-
+```bash
 controlplane ~ ➜  kubectl describe pod node-api
 Name:             node-api
 Namespace:        default
@@ -358,4 +366,4 @@ Events:
   Normal  Pulled     42s   kubelet            spec.containers{webapp-color}: Successfully pulled image "kodekloud/webapp-color:v1" in 2.776s (2.776s including waiting). Image size: 31741738 bytes.
   Normal  Created    42s   kubelet            spec.containers{webapp-color}: Container created
   Normal  Started    42s   kubelet            spec.containers{webapp-color}: Container started
-
+```
