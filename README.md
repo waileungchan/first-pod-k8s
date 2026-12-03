@@ -1,16 +1,18 @@
 Create a YAML file at /root/web-pod.yaml with the following specifications:
 
-    Pod Name: web-pod
-    Container Name: nginx-container
-    Image: nginx
-    Labels:
-        app: web
-        env: prod
+Pod Name: web-pod
+Container Name: nginx-container
+Image: nginx
+Labels:
+    app: web
+    env: prod
 
 Apply the YAML file to create the Pod.
 
+```bash
 controlplane ~ ➜  vim web-pod.yaml
-
+```
+```bash
 controlplane ~ ➜  cat web-pod.yaml
 apiVersion: v1
 kind: Pod
@@ -23,7 +25,7 @@ spec:
   containers:
     - name: nginx-container
       image: nginx
-
+```
 controlplane ~ ➜  kubectl create -f web-pod.yaml
 pod/web-pod created
 
